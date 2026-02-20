@@ -1,5 +1,7 @@
 package application;
 
+import java.util.Scanner;
+
 import domain.entities.Person;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
@@ -9,20 +11,22 @@ public class Program {
 
 	public static void main(String[] args) {
 
-		Person p1 = new Person(null, "Gustavo Santos", "gustavo@mail.com");
-		Person p2 = new Person(null, "Mário Silva", "mario@mail.com");
-		Person p3 = new Person(null, "Amanda Soares", "amanda@mail.com");
+		Scanner scanner = new Scanner(System.in);
 
 		EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("exemplo-jpa");
 		EntityManager entityManager = entityManagerFactory.createEntityManager();
 
-		entityManager.getTransaction().begin();
-		entityManager.persist(p1);
-		entityManager.persist(p2);
-		entityManager.persist(p3);
-		entityManager.getTransaction().commit();
+		System.out.print("Enter the person's ID to display their data: ");
+		int personId = scanner.nextInt();
+
+		Person person = entityManager.find(Person.class, personId);
+
+		System.out.println(person);
 
 		System.out.println("End!");
-	}
 
+		entityManager.close();
+		entityManagerFactory.close();
+		scanner.close();
+	}
 }

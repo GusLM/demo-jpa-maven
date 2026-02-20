@@ -18,6 +18,9 @@ public class Person implements Serializable {
 	private String name;
 	private String email;
 
+	public Person() {
+	}
+
 	public Person(Integer id, String name, String email) {
 		this.id = id;
 		this.name = name;
